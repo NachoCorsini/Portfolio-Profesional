@@ -127,6 +127,46 @@ body {
   color: var(--blue);
 }
 
+/* Sobre el hero (navbar transparente) el fondo siempre es oscuro */
+.navbar:not(.scrolled) .nav-links a,
+.navbar:not(.scrolled) .lang-toggle,
+.navbar:not(.scrolled) .theme-toggle,
+.navbar:not(.scrolled) .menu-toggle {
+  color: #cbd5e1;
+  border-color: rgba(203, 213, 225, 0.45);
+}
+
+.navbar:not(.scrolled) .nav-links a:hover,
+.navbar:not(.scrolled) .lang-toggle:hover,
+.navbar:not(.scrolled) .theme-toggle:hover,
+.navbar:not(.scrolled) .menu-toggle:hover {
+  color: #60a5fa;
+  border-color: #60a5fa;
+}
+
+/* ===== MENÚ MOBILE ===== */
+.menu-toggle {
+  display: none;
+  position: absolute;
+  left: 0.8rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--text-mid);
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.menu-toggle:hover {
+  color: var(--blue);
+}
+
 /* ===== LANG TOGGLE ===== */
 .lang-toggle {
   position: absolute;
@@ -834,6 +874,9 @@ body {
 }
 
 .tooltip-icon {
+  background: none;
+  border: none;
+  padding: 0;
   color: var(--blue);
   font-size: 1rem;
   cursor: pointer;
@@ -869,8 +912,25 @@ body {
   border-top-color: #1e293b;
 }
 
-.card-tooltip-wrap:hover .tooltip-box {
+.card-tooltip-wrap:hover .tooltip-box,
+.card-tooltip-wrap:focus-within .tooltip-box {
   display: block;
+}
+
+/* En pantallas táctiles no hay hover: mostrar las credenciales siempre */
+@media (hover: none) {
+  .tooltip-icon { display: none; }
+
+  .tooltip-box {
+    display: block;
+    position: static;
+    white-space: normal;
+    background: var(--blue-light);
+    color: var(--text-body);
+    box-shadow: none;
+  }
+
+  .tooltip-box::after { display: none; }
 }
 
 
@@ -1010,7 +1070,7 @@ body {
 .cert-label {
   display: block;
   padding: 0.65rem 1rem;
-  background: white;
+  background: var(--surface);
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--text-dark);
@@ -1182,7 +1242,7 @@ footer {
 }
 
 .modal-content {
-  background: white;
+  background: var(--surface);
   padding: 2.5rem;
   border-radius: var(--radius);
   width: 90%;
@@ -1215,8 +1275,10 @@ footer {
   width: 100%;
   padding: 0.75rem 1rem;
   margin-top: 0.75rem;
-  border: 1.5px solid #e5e7eb;
+  border: 1.5px solid var(--pulse-line);
   border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text-body);
   font-size: 0.95rem;
   font-family: inherit;
   transition: border-color var(--transition);
@@ -1325,8 +1387,35 @@ footer {
     bottom: 0;
   }
 
-  /* Nav mobile - ocultar links, mantener botones */
-  .nav-links { display: none; }
+  /* Nav mobile - menú hamburguesa desplegable */
+  .navbar {
+    min-height: 56px;
+    padding: 0 1rem;
+  }
+
+  .nav-inner { position: static; }
+
+  .menu-toggle { display: flex; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  }
+
+  .navbar.nav-open .nav-links { display: flex; }
+
+  .nav-links a {
+    display: block;
+    padding: 0.9rem 1.5rem;
+    border-top: 1px solid var(--pulse-line);
+  }
 
   .lang-toggle {
     right: 3.5rem;

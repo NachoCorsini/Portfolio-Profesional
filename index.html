@@ -14,8 +14,11 @@
 
   <!-- ===== NAV ===== -->
   <nav class="navbar" id="navbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks">
+      <i class="fas fa-bars"></i>
+    </button>
     <div class="nav-inner">
-      <ul class="nav-links">
+      <ul class="nav-links" id="navLinks">
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a href="#habilidades">Skills</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
@@ -26,8 +29,6 @@
     <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
       <i class="fas fa-moon" id="themeIcon"></i>
     </button>
-
-    </div>
   </nav>
 
   <!-- ===== HERO ===== -->
@@ -116,7 +117,7 @@
           <img class="idioma-flag" src="https://flagcdn.com/w40/us.png" alt="Estados Unidos" />
           <div class="idioma-info">
             <span class="idioma-nombre">Inglés</span>
-            <span class="idioma-nivel">Básico</span>
+            <span class="idioma-nivel">Pre-intermedio</span>
           </div>
           <div class="idioma-bar">
             <div class="idioma-bar-fill" style="width: 30%; background: var(--blue);"></div>
@@ -181,12 +182,17 @@
       <p class="section-subtitle">Las tecnologías con las que trabajo día a día.</p>
       <div class="skills-list">
         <span class="skill"><i class="fab fa-js"></i> JavaScript</span>
+        <span class="skill"><i class="fas fa-code"></i> TypeScript</span>
+        <span class="skill"><i class="fab fa-react"></i> React</span>
         <span class="skill"><i class="fab fa-vuejs"></i> Vue.js</span>
         <span class="skill"><i class="fab fa-html5"></i> HTML5</span>
         <span class="skill"><i class="fab fa-css3-alt"></i> CSS3</span>
+        <span class="skill"><i class="fas fa-fire"></i> Firebase</span>
         <span class="skill"><i class="fas fa-database"></i> MongoDB</span>
+        <span class="skill"><i class="fas fa-database"></i> SQL</span>
+        <span class="skill"><i class="fas fa-code"></i> C#</span>
+        <span class="skill"><i class="fab fa-git-alt"></i> Git</span>
         <span class="skill"><i class="fas fa-chart-bar"></i> Power BI</span>
-        <span class="skill"><i class="fas fa-code"></i> SQL</span>
         <span class="skill"><i class="fab fa-figma"></i> Figma</span>
         <span class="skill"><i class="fas fa-robot"></i> Claude AI</span>
       </div>
@@ -278,7 +284,7 @@
                 <h2>Oxígeno Gym</h2>
                 <p>App de gestión para gimnasios. Permite llevar el registro de socios, control de pagos y balance económico en un solo lugar.</p>
                 <div class="card-tooltip-wrap">
-                  <i class="fas fa-circle-info tooltip-icon"></i>
+                  <button type="button" class="tooltip-icon" aria-label="Ver credenciales de la demo"><i class="fas fa-circle-info"></i></button>
                   <div class="tooltip-box">
                     <strong>Demo:</strong><br/>
                     DNI: 1234567<br/>
@@ -297,7 +303,6 @@
       <!-- Dots -->
       <div class="proj-dots"></div>
 
-      </div>
     </div>
   </section>
 
@@ -350,7 +355,6 @@
       <img class="cert-modal-img" src="" alt="" />
     </div>
   </div>
-  </section>
 
   <!-- ===== BOTONES FLOTANTES ===== -->
   <div class="floating-buttons-container">
@@ -358,7 +362,7 @@
       <i class="fas fa-paper-plane"></i>
       <span>Contacto</span>
     </button>
-    <a class="floating-button whatsapp" href="https://wa.me/3564612478" target="_blank" rel="noopener noreferrer">
+    <a class="floating-button whatsapp" href="https://wa.me/5493564612478" target="_blank" rel="noopener noreferrer">
       <i class="fab fa-whatsapp"></i>
       <span>WhatsApp</span>
     </a>
@@ -384,7 +388,7 @@
     <div class="modal-content">
       <button class="close" aria-label="Cerrar">&times;</button>
       <h2>Hablemos</h2>
-      <p class="modal-subtitle">Respondó en menos de 24hs.</p>
+      <p class="modal-subtitle">Respondo en menos de 24 hs.</p>
       <form action="https://formspree.io/f/mdkkpknp" method="POST">
         <input type="text" name="nombre" placeholder="Tu nombre" required />
         <input type="email" name="email" placeholder="Tu email" required />

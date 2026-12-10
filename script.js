@@ -30,9 +30,31 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // ===== Navbar scroll effect =====
   const navbar = document.getElementById("navbar");
-  window.addEventListener("scroll", () => {
-    navbar.classList.toggle("scrolled", window.scrollY > 40);
-  });
+
+  function updateNavbarBg() {
+    // Con el menú mobile abierto, la navbar necesita fondo sólido
+    navbar.classList.toggle("scrolled", window.scrollY > 40 || navbar.classList.contains("nav-open"));
+  }
+
+  window.addEventListener("scroll", updateNavbarBg);
+  updateNavbarBg();
+
+  // ===== Menú mobile (hamburguesa) =====
+  const menuToggle = document.getElementById("menuToggle");
+
+  function setMenu(open) {
+    navbar.classList.toggle("nav-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.querySelector("i").className = open ? "fas fa-times" : "fas fa-bars";
+    updateNavbarBg();
+  }
+
+  if (menuToggle) {
+    menuToggle.addEventListener("click", () => setMenu(!navbar.classList.contains("nav-open")));
+    navbar.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+    window.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 768) setMenu(false); });
+  }
 
   // ===== Modal de contacto (botón nav + flotante) =====
   const modal = document.getElementById("contactModal");
